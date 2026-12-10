@@ -33,3 +33,13 @@ if __name__ == "__main__":
 
     print("cosine (vec_a, vec_b):", cosine_similarity(vec_a, vec_b))
     print("cosine (vec_a, zero_vec):", cosine_similarity(vec_a, zero_vec))
+
+
+def batch_cosine_similarity(
+    query: np.ndarray, docs: np.ndarray, eps: float = 1e-8
+) -> np.ndarray:
+    dots = docs @ query
+    query_norm = float(np.linalg.norm(query))
+    doc_norms = np.linalg.norm(docs, axis=1)
+    denom = np.maximum(doc_norms * query_norm, eps)
+    return dots / denom
